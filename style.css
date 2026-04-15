@@ -1,0 +1,186 @@
+.main{
+    width: 100%;
+    overflow: hidden;
+    background: url(./landscape-mountains-nature-552766.jpg) no-repeat center;
+    background-size: cover;
+    position: relative;
+    height: 100vh;
+}
+.sun{
+    position: absolute;
+    height: 100px;
+    width: 100px;
+    background-color: #FFD1A4;
+    border-radius: 50%;
+    top: 420px;
+    left: 45%;
+    animation: sunmove 20s linear infinite ;
+    opacity: 0;
+    box-shadow: 0 0 10px 10px rgba(255, 209, 164, 0.7);
+    z-index: 10;
+}
+.moon {
+    height: 80px;
+    width: 80px;
+    background-color: #f5f5f5;
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+    animation: moonmove 20s linear infinite;
+    animation-delay: 10s; 
+    position: absolute;
+    border-radius: 50%;
+    top: 420px;
+    left: 45%;
+    opacity: 0;
+    z-index: 10;
+}
+.shadow{
+    position: absolute;
+    background-color: black;
+    opacity: 0;
+    animation: shadow 20s linear infinite;
+    height: 100%;
+    width: 100%;
+    z-index: 5;
+}
+@keyframes sunmove{
+    0%{
+        transform: translateY(0px);
+        background-color: #FFD1A4;
+        scale: 1;
+        opacity: 0;
+
+    }
+    20%{
+        transform: translateY(-400px);
+        background-color: #FFD700;
+        scale: 0.9;
+        opacity: 1;
+    }
+    50%{
+        transform: translateY(0px);
+        background-color: #FFD700;
+        scale: 0.8;
+        opacity: 0;
+    }
+    80%{
+        transform: translateY(-100px);
+        background-color: #FFD700;
+        scale: 0.9;
+        opacity: 0;
+    }
+    100%{
+        transform: translateY(0px);
+        background-color: #FF8C00;
+        scale: 1;
+        opacity: 0;
+    }
+}
+
+@keyframes shadow{
+    0%{
+        opacity: 0.9;
+    }
+    12%{
+        
+        opacity: 0.6;
+    }
+    25%{
+        opacity: 0;
+    }
+
+    38%{
+        
+        opacity: 0.6;
+    }
+    50%{
+        opacity: 0.9;
+    }
+    62%{
+        opacity: 0.9;
+    }
+    75%{
+        opacity: 0.9;
+    }
+    100%{
+        opacity: 0.9;
+    }
+}
+@keyframes moonmove {
+    0% { 
+        transform: translateY(0px); opacity: 0; 
+    }
+    10% {
+         opacity: 1;
+         }
+    25% {
+         transform: translateY(-400px); scale: 0.8; opacity: 1; 
+        }
+    40% { 
+        opacity: 1;
+     }
+    50% { 
+        transform: translateY(0px); opacity: 0;
+     }
+    100% {
+         transform: translateY(0px); opacity: 0; 
+        }
+}
+
+
+@media (max-width: 600px) {
+    .sun {
+        height: 60px; 
+        width: 60px;
+        top: 70%;  
+        left: 40%;
+    }
+
+    .moon {
+        height: 50px; 
+        width: 50px;
+        top: 70%;
+        left: 40%;
+    }
+
+    @keyframes sunmove {
+        0% {
+            transform: translateY(0px);
+            background-color: #FFD1A4;
+            scale: 1;
+            opacity: 0;
+        }
+        20% {
+            transform: translateY(-300px); 
+            background-color: #FFD700;
+            scale: 0.9;
+            opacity: 1;
+        }
+        50% {
+            transform: translateY(0px);
+            background-color: #FFD700;
+            scale: 0.8;
+            opacity: 0;
+        }
+        80% {
+            transform: translateY(-100px);
+            background-color: #FFD700;
+            scale: 0.9;
+            opacity: 0;
+        }
+        100% {
+            transform: translateY(0px);
+            background-color: #FF8C00;
+            scale: 1;
+            opacity: 0;
+        }
+    }
+
+    @keyframes moonmove {
+        0%   { transform: translateY(0); opacity: 0; }
+        10%  { opacity: 1; }
+        25%  { transform: translateY(-350px); scale: 1; opacity: 1; }
+        40%  { opacity: 1; }
+        50%  { transform: translateY(0); opacity: 0; }
+        100% { transform: translateY(0); opacity: 0; }
+    }
+}
